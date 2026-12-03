@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEGO COSMO CITY — WAREHOUSE</title>
 <style>
-:root{--bg:#10141c;--panel:#1a2230;--panel2:#263246;--line:#354258;--text:#f4f6fa;--muted:#a3afbf;--yellow:#f3c63c;--green:#35c58b;--red:#ed6262}
+:root{
+ --bg:#10141c;--panel:#1a2230;--panel2:#263246;
+ --line:#354258;--text:#f4f6fa;--muted:#a3afbf;
+ --yellow:#f3c63c;--green:#35c58b;--red:#ed6262
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{padding:20px 24px;background:#171e29;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:var(--yellow)}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--yellow)}
 .sub{font-size:12px;color:var(--muted);margin-top:5px}
 .layout{display:flex;min-height:calc(100vh - 75px)}
 nav{width:225px;flex-shrink:0;background:#141a24;padding:15px 10px;border-right:1px solid var(--line)}
@@ -17,11 +22,13 @@ nav button{width:100%;text-align:left;padding:13px;margin:3px 0;background:none;
 nav button.active,nav button:hover{background:var(--panel2);color:var(--yellow)}
 main{width:100%;max-width:1500px;margin:auto;padding:25px}
 .page{display:none}.page.active{display:block}
-h1{font-size:25px;margin:0 0 8px}h3{margin-top:0}
+h1{font-size:25px;margin:0 0 8px}
+h3{margin-top:0}
 .desc,.muted{color:var(--muted);font-size:13px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:20px 0}
 .card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:14px}
-.card small{color:var(--muted)}.number{font-size:29px;font-weight:800;margin-top:9px}
+.card small{color:var(--muted)}
+.number{font-size:29px;font-weight:800;margin-top:9px}
 input,select{background:#111722;color:white;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;min-width:0}
 input{width:100%}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
@@ -39,15 +46,25 @@ th{color:var(--muted)}
 .good{color:var(--green)}.bad{color:var(--red)}
 .scaninput{font-size:21px;padding:17px}
 .qr{display:block;width:210px;height:210px;object-fit:contain;background:white;padding:8px;border-radius:8px;margin:12px 0}
-.qrsmall{width:115px;height:115px}
-.item{padding:12px;border-bottom:1px solid var(--line)}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
 .progress{height:7px;background:#303b4c;border-radius:10px;overflow:hidden;margin-top:7px}
 .progress div{height:100%;background:var(--green)}
-#toast{position:fixed;bottom:20px;right:20px;background:#263246;padding:14px 18px;border-radius:9px;display:none;max-width:90%}
-@media(max-width:720px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:7px}nav button{width:auto;min-width:max-content;margin:2px}main{padding:15px}header{padding:15px}}
+.location-card{background:#263246;border:1px solid #43536b;border-radius:9px;padding:13px;margin:10px 0}
+.location-title{color:var(--yellow);font-size:12px;font-weight:bold;letter-spacing:1px}
+.location-address{font-size:19px;font-weight:bold;color:var(--green);margin-top:8px;line-height:1.5}
+.location-missing{color:var(--red)}
+#toast{position:fixed;bottom:20px;right:20px;background:#263246;padding:14px 18px;border-radius:9px;display:none;max-width:90%;z-index:10}
+@media(max-width:720px){
+ .layout{display:block}
+ nav{width:100%;display:flex;overflow-x:auto;padding:7px}
+ nav button{width:auto;min-width:max-content;margin:2px}
+ main{padding:15px}
+ header{padding:15px}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">LEGO COSMO CITY <span>WAREHOUSE</span></div>
  <div class="sub">СИСТЕМА УПРАВЛЕНИЯ СКЛАДОМ</div>
@@ -58,12 +75,13 @@ th{color:var(--muted)}
  <button class="active" data-page="home">⌂ Главная</button>
  <button data-page="catalog">▦ Каталог</button>
  <button data-page="orders">＋ Заказы</button>
- <button data-page="check">▣ Проверка заказа</button>
+ <button data-page="check">▣ Выдача заказов</button>
  <button data-page="locations">▤ Полки склада</button>
  <button data-page="admin">⚙ Администратор</button>
 </nav>
 
 <main>
+
 <section class="page active" id="home">
  <h1>Панель управления</h1>
  <p class="desc">LEGO COSMO CITY — складской центр</p>
@@ -88,8 +106,10 @@ th{color:var(--muted)}
   <button class="secondary" onclick="loadProducts()">Обновить</button>
  </div>
  <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table><thead><tr><th>Название</th><th>Штрихкод</th><th>Кол-во</th><th>Место</th></tr></thead>
-  <tbody id="productRows"></tbody></table>
+  <table>
+   <thead><tr><th>Название</th><th>Штрихкод</th><th>Кол-во</th><th>Место</th></tr></thead>
+   <tbody id="productRows"></tbody>
+  </table>
  </div>
 </section>
 
@@ -100,7 +120,9 @@ th{color:var(--muted)}
   <div class="formgrid">
    <input id="customerName" placeholder="Имя клиента">
    <select id="customerType">
-    <option>Посетитель</option><option>Сотрудник</option><option>Администратор</option>
+    <option>Посетитель</option>
+    <option>Сотрудник</option>
+    <option>Администратор</option>
    </select>
   </div>
   <div class="formgrid">
@@ -116,14 +138,16 @@ th{color:var(--muted)}
 </section>
 
 <section class="page" id="check">
- <h1>Проверка заказа клиента</h1>
- <p class="desc">Сначала сканируй QR-код заказа клиента, затем проверяй каждый товар</p>
+ <h1>Выдача заказа</h1>
+ <p class="desc">Сначала открой заказ по QR-коду, затем собирай товары по указанным адресам</p>
+
  <div class="box">
   <h3>1. Сканирование QR-кода клиента</h3>
   <input id="customerQR" class="scaninput" placeholder="Сканируй QR-код заказа" autocomplete="off">
   <button class="primary" style="margin-top:10px" onclick="loadCustomerOrder()">Открыть заказ</button>
   <div id="customerOrder" class="result">Ожидание QR-кода клиента</div>
  </div>
+
  <div class="box">
   <h3>2. Сканирование товара</h3>
   <input id="productScan" class="scaninput" placeholder="Сканируй штрихкод товара" autocomplete="off">
@@ -140,8 +164,10 @@ th{color:var(--muted)}
   <button class="secondary" onclick="loadLocations()">Обновить</button>
  </div>
  <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table><thead><tr><th>Зона</th><th>Стеллаж</th><th>Полка</th><th>Занято</th><th>Свободно</th><th>QR</th></tr></thead>
-  <tbody id="locationRows"></tbody></table>
+  <table>
+   <thead><tr><th>Зона</th><th>Стеллаж</th><th>Полка</th><th>Занято</th><th>Свободно</th><th>QR</th></tr></thead>
+   <tbody id="locationRows"></tbody>
+  </table>
  </div>
  <div id="shelfQRResult" class="result">Нажми QR у нужной полки, чтобы создать код</div>
 </section>
@@ -149,6 +175,7 @@ th{color:var(--muted)}
 <section class="page" id="admin">
  <h1>Администратор</h1>
  <p class="desc">Управление товарами и размещением</p>
+
  <div class="box" id="loginBox">
   <h3>Вход</h3>
   <div class="row">
@@ -157,23 +184,26 @@ th{color:var(--muted)}
   </div>
   <p class="muted">Демонстрационный PIN: 2468. Это не защищённая авторизация.</p>
  </div>
+
  <div id="adminPanel" style="display:none">
   <div class="box">
    <h3>Распределение товаров по полкам</h3>
-   <p class="muted">Система распределит товары со штрихкодами по свободным полкам, максимум 10 разных товаров на полке. Текущие адреса товаров будут заменены.</p>
+   <p class="muted">Текущие адреса товаров будут заменены. Максимум 10 разных товаров на одной полке.</p>
    <button class="primary" onclick="allocateProducts()">РАСПРЕДЕЛИТЬ ТОВАРЫ ПО МЕСТАМ</button>
    <div id="allocationResult" class="result">Ожидание команды</div>
   </div>
+
   <div class="box">
    <h3>Добавить товар</h3>
    <div class="formgrid">
     <input id="newName" placeholder="Название">
     <input id="newBarcode" placeholder="Штрихкод">
     <input id="newCategory" placeholder="Категория">
-    <input id="newQuantity" type="number" min="1" value="1" placeholder="Количество">
+    <input id="newQuantity" type="number" min="1" value="1">
    </div>
    <button class="primary" onclick="addProduct()">Добавить товар</button>
   </div>
+
   <div class="box">
    <h3>Добавить полку</h3>
    <div class="formgrid">
@@ -183,246 +213,487 @@ th{color:var(--muted)}
    </div>
    <button class="primary" onclick="addLocation()">Добавить полку</button>
   </div>
+
   <button class="secondary" onclick="loadAll()">Обновить данные</button>
   <button class="danger" onclick="logout()">Выйти</button>
  </div>
 </section>
+
 </main>
 </div>
+
 <div id="toast"></div>
 
 <script>
 const API="https://script.google.com/macros/s/AKfycbxh5yWTuBSlqOlbGe1ZG45dxYfwyWY33X6jBdFSnZMfwNxoIVfMO0uN-Lob-m7Y6bsK1A/exec";
 
-let products=[],locations=[],cart=[],currentOrder=null,adminMode=false;
+let products=[];
+let locations=[];
+let cart=[];
+let currentOrder=null;
+let adminMode=false;
 
 function api(action,params={}){
  return new Promise((resolve,reject)=>{
   const cb="wh_"+Date.now()+"_"+Math.floor(Math.random()*99999);
   const script=document.createElement("script");
   const query=new URLSearchParams({action,...params,callback:cb});
-  const timer=setTimeout(()=>{clean();reject(new Error("Сервер не ответил. Проверь публикацию Apps Script."))},20000);
-  function clean(){clearTimeout(timer);delete window[cb];script.remove()}
-  window[cb]=data=>{clean();resolve(data)};
-  script.onerror=()=>{clean();reject(new Error("Ошибка соединения с сервером"))};
+  const timer=setTimeout(()=>{
+   clean();
+   reject(new Error("Сервер не ответил. Проверь публикацию Apps Script."));
+  },20000);
+
+  function clean(){
+   clearTimeout(timer);
+   delete window[cb];
+   script.remove();
+  }
+
+  window[cb]=data=>{
+   clean();
+   resolve(data);
+  };
+
+  script.onerror=()=>{
+   clean();
+   reject(new Error("Ошибка соединения с сервером"));
+  };
+
   script.src=API+"?"+query.toString();
   document.body.appendChild(script);
  });
 }
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function notify(t){const x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3500)}
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function notify(t){
+ const x=document.getElementById("toast");
+ x.textContent=t;
+ x.style.display="block";
+ setTimeout(()=>x.style.display="none",3500);
+}
+
 function sound(freq,duration){
  try{
   const c=new(window.AudioContext||window.webkitAudioContext)();
-  const o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.14;
-  o.start();o.stop(c.currentTime+duration/1000);o.onended=()=>c.close();
+  const o=c.createOscillator();
+  const g=c.createGain();
+  o.connect(g);
+  g.connect(c.destination);
+  o.frequency.value=freq;
+  g.gain.value=.14;
+  o.start();
+  o.stop(c.currentTime+duration/1000);
+  o.onended=()=>c.close();
  }catch(e){}
 }
+
 function goodSound(){sound(1350,190)}
-function badSound(){sound(230,220);setTimeout(()=>sound(230,220),300)}
+function badSound(){
+ sound(230,220);
+ setTimeout(()=>sound(230,220),300);
+}
 
 function nameOf(p){return p.name||p["Название"]||""}
 function barcodeOf(p){return String(p.barcode||p["Штрихкод"]||"")}
 function qtyOf(p){return Number(p.quantity??p["Количество"]??0)}
-function placeOf(p){return [p.zone||p["Зона"],p.rack||p["Стеллаж"],p.shelf||p["Полка"]].filter(Boolean).join(" / ")||"Не назначено"}
+
+function placeOf(p){
+ const parts=[
+  p.zone||p["Зона"],
+  p.rack||p["Стеллаж"],
+  p.shelf||p["Полка"],
+  p.cell||p["Ячейка"]
+ ].filter(Boolean);
+
+ return parts.length?parts.join(" / "):"Место не назначено";
+}
 
 async function loadAll(){
  try{
   await Promise.all([loadProducts(),loadLocations()]);
   document.getElementById("connection").innerHTML='<span class="good">● Подключено</span>';
- }catch(e){document.getElementById("connection").innerHTML='<span class="bad">● '+esc(e.message)+'</span>'}
+ }catch(e){
+  document.getElementById("connection").innerHTML='<span class="bad">● '+esc(e.message)+'</span>';
+ }
 }
+
 async function loadProducts(){
  const r=await api("products");
  if(!r.success)throw Error(r.error||"Не удалось загрузить товары");
+
  products=r.products||[];
- renderProducts();fillProductSelect();stats();
+ renderProducts();
+ fillProductSelect();
+ stats();
 }
+
 async function loadLocations(){
  const r=await api("locations");
  if(!r.success)throw Error(r.error||"Не удалось загрузить полки");
+
  locations=r.locations||[];
- renderLocations();stats();
+ renderLocations();
+ stats();
 }
+
 function stats(){
  document.getElementById("statProducts").textContent=products.length;
  document.getElementById("statUnits").textContent=products.reduce((s,p)=>s+qtyOf(p),0);
  document.getElementById("statZones").textContent=new Set(locations.map(x=>x.zone)).size;
  document.getElementById("statShelves").textContent=locations.length;
 }
+
 function renderProducts(){
  const q=(document.getElementById("search")?.value||"").toLowerCase();
- const list=products.filter(p=>(nameOf(p)+" "+barcodeOf(p)).toLowerCase().includes(q));
+ const list=products.filter(p=>
+  (nameOf(p)+" "+barcodeOf(p)).toLowerCase().includes(q)
+ );
+
  document.getElementById("productRows").innerHTML=list.map(p=>`
- <tr><td>${esc(nameOf(p))}</td><td>${esc(barcodeOf(p))}</td><td>${qtyOf(p)}</td><td>${esc(placeOf(p))}</td></tr>`).join("")||'<tr><td colspan="4">Ничего не найдено</td></tr>';
+  <tr>
+   <td>${esc(nameOf(p))}</td>
+   <td>${esc(barcodeOf(p))}</td>
+   <td>${qtyOf(p)}</td>
+   <td>${esc(placeOf(p))}</td>
+  </tr>
+ `).join("")||'<tr><td colspan="4">Ничего не найдено</td></tr>';
 }
+
 function fillProductSelect(){
  document.getElementById("chooseProduct").innerHTML=products.map((p,i)=>
- `<option value="${i}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`).join("");
+  `<option value="${i}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`
+ ).join("");
 }
+
 function addCart(){
  const p=products[Number(document.getElementById("chooseProduct").value)];
- const quantity=Number(document.getElementById("chooseQty").value);
+ const quantity=Math.floor(Number(document.getElementById("chooseQty").value));
+
  if(!p||quantity<1)return notify("Выбери товар и количество");
- cart.push({product:p,quantity});
+
+ const existing=cart.find(x=>barcodeOf(x.product)===barcodeOf(p));
+
+ if(existing)existing.quantity+=quantity;
+ else cart.push({product:p,quantity});
+
  renderCart();
 }
+
 function renderCart(){
- document.getElementById("cart").innerHTML=cart.length?cart.map((x,i)=>`
- <div class="item">${esc(nameOf(x.product))} — ${x.quantity}
- <button class="secondary" onclick="removeCart(${i})">Убрать</button></div>`).join(""):"Заказ пока пустой";
+ document.getElementById("cart").innerHTML=cart.length?
+  cart.map((x,i)=>`
+   <div class="item">
+    ${esc(nameOf(x.product))} — ${x.quantity}
+    <button class="secondary" onclick="removeCart(${i})">Убрать</button>
+   </div>
+  `).join(""):"Заказ пока пустой";
 }
-function removeCart(i){cart.splice(i,1);renderCart()}
+
+function removeCart(i){
+ cart.splice(i,1);
+ renderCart();
+}
 
 async function createOrder(){
  if(!cart.length)return notify("Добавь товары в заказ");
+
  const name=document.getElementById("customerName").value.trim();
  if(!name)return notify("Укажи имя клиента");
- const items=cart.map(x=>({barcode:barcodeOf(x.product),quantity:x.quantity}));
+
+ const items=cart.map(x=>({
+  barcode:barcodeOf(x.product),
+  quantity:x.quantity
+ }));
+
  try{
   const r=await api("createOrder",{
-   name,type:document.getElementById("customerType").value,
+   name,
+   type:document.getElementById("customerType").value,
    items:JSON.stringify(items)
   });
+
   if(!r.success)throw Error(r.error||"Не удалось создать заказ");
+
   const id=r.orderId;
   const qr="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(id);
+
   document.getElementById("createdOrder").innerHTML=`
    <h3 class="good">Заказ создан!</h3>
    <p>Номер заказа: <b>${esc(id)}</b></p>
    <img class="qr" src="${qr}" alt="QR заказа">
    <p class="muted">Покажи этот QR-код при проверке заказа.</p>
-   <button class="secondary" onclick="window.open('${qr}','_blank')">Открыть QR-код</button>`;
-  cart=[];renderCart();notify("Заказ создан");
- }catch(e){notify(e.message)}
+   <button class="secondary" onclick="window.open('${qr}','_blank')">Открыть QR-код</button>
+  `;
+
+  cart=[];
+  renderCart();
+  notify("Заказ создан");
+ }catch(e){
+  notify(e.message);
+ }
+}
+
+function renderOrder(r){
+ const order=r.order;
+ const items=r.items||[];
+
+ document.getElementById("customerOrder").innerHTML=`
+  <h3 class="good">Заказ найден</h3>
+  <p>Номер: <b>${esc(order.id)}</b></p>
+  <p>Клиент: <b>${esc(order.name)}</b></p>
+  <p>Статус: <b>${esc(order.status)}</b></p>
+  <h3>Товары заказа</h3>
+
+  ${items.map(x=>{
+   const place=placeOf(x);
+   const assigned=place!=="Место не назначено";
+   const percent=x.quantity>0?Math.min(100,x.scanned/x.quantity*100):0;
+
+   return `
+    <div class="item">
+     <h3>${esc(x.name)}</h3>
+     <p>Штрихкод: <b>${esc(x.barcode)}</b></p>
+
+     <div class="location-card">
+      <div class="location-title">МЕСТО ХРАНЕНИЯ</div>
+      <div class="location-address ${assigned?"":"location-missing"}">
+       ${esc(place)}
+      </div>
+      ${assigned?"":'<small class="bad">Товару не назначено место. Обратись к администратору.</small>'}
+     </div>
+
+     <p>Нужно: <b>${x.quantity}</b> · Проверено: <b>${x.scanned}</b></p>
+     <div class="progress"><div style="width:${percent}%"></div></div>
+    </div>
+   `;
+  }).join("")}
+ `;
+
+ document.getElementById("verificationResult").textContent=
+  "Заказ открыт. Сканируй штрихкод товара.";
 }
 
 async function loadCustomerOrder(){
  const scanned=document.getElementById("customerQR").value.trim();
  if(!scanned)return notify("Сначала сканируй QR-код клиента");
- const orderId=scanned.includes("ORD-")?scanned:scanned;
+
+ const match=scanned.match(/ORD-[A-Z0-9]+/i);
+ const orderId=match?match[0].toUpperCase():scanned;
+
  try{
   const r=await api("getOrder",{orderId});
   if(!r.success)throw Error(r.error||"Заказ не найден");
+
   currentOrder=r;
-  document.getElementById("customerOrder").innerHTML=`
-   <h3 class="good">Заказ найден</h3>
-   <p>Номер: <b>${esc(r.order.id)}</b></p>
-   <p>Клиент: <b>${esc(r.order.name)}</b></p>
-   <p>Статус: ${esc(r.order.status)}</p>
-   <h3>Товары заказа</h3>
-   ${r.items.map(x=>`<div class="item">
-    <b>${esc(x.name)}</b><br>
-    ШК: ${esc(x.barcode)}<br>
-    Нужно: ${x.quantity} · Проверено: ${x.scanned}
-    <div class="progress"><div style="width:${Math.min(100,x.scanned/x.quantity*100)}%"></div></div>
-   </div>`).join("")}`;
-  document.getElementById("verificationResult").textContent="Теперь сканируй товар и нажимай «Проверить товар».";
+  renderOrder(r);
   notify("Заказ загружен");
- }catch(e){currentOrder=null;document.getElementById("customerOrder").textContent=e.message;badSound()}
+  document.getElementById("productScan").focus();
+
+ }catch(e){
+  currentOrder=null;
+  document.getElementById("customerOrder").textContent=e.message;
+  badSound();
+ }
 }
 
 async function verifyScannedProduct(){
  if(!currentOrder)return notify("Сначала отсканируй QR-код клиента");
+
  const barcode=document.getElementById("productScan").value.trim();
  if(!barcode)return notify("Сначала сканируй штрихкод товара");
+
  try{
-  const r=await api("verifyProduct",{orderId:currentOrder.order.id,barcode});
+  const r=await api("verifyProduct",{
+   orderId:currentOrder.order.id,
+   barcode
+  });
+
   if(!r.success)throw Error(r.error||"Ошибка проверки");
+
   if(r.correct){
    goodSound();
-   document.getElementById("verificationResult").innerHTML=
-    `<h3 class="good">✓ ПРАВИЛЬНЫЙ ТОВАР</h3><b>${esc(r.product)}</b><p>${esc(r.message)}</p>`;
+   document.getElementById("verificationResult").innerHTML=`
+    <h3 class="good">✓ ПРАВИЛЬНЫЙ ТОВАР</h3>
+    <b>${esc(r.product)}</b>
+    <p>${esc(r.message)}</p>
+    ${r.complete?'<h3 class="good">ЗАКАЗ ПОЛНОСТЬЮ СОБРАН!</h3>':''}
+   `;
   }else{
    badSound();
-   document.getElementById("verificationResult").innerHTML=
-    `<h3 class="bad">✕ НЕ ТОТ ТОВАР</h3><p>${esc(r.message)}</p>`;
+   document.getElementById("verificationResult").innerHTML=`
+    <h3 class="bad">✕ НЕ ТОТ ТОВАР</h3>
+    <p>${esc(r.message)}</p>
+   `;
   }
-  await loadCustomerOrder();
+
   document.getElementById("productScan").value="";
+
+  // Обновляем количество, статус и адреса после проверки.
+  const refreshed=await api("getOrder",{orderId:currentOrder.order.id});
+
+  if(refreshed.success){
+   currentOrder=refreshed;
+   renderOrder(refreshed);
+  }
+
   document.getElementById("productScan").focus();
- }catch(e){badSound();notify(e.message)}
+
+ }catch(e){
+  badSound();
+  notify(e.message);
+ }
 }
 
 function renderLocations(){
  const q=(document.getElementById("shelfSearch")?.value||"").toLowerCase();
- const list=locations.filter(x=>(x.zone+" "+x.rack+" "+x.shelf).toLowerCase().includes(q));
- document.getElementById("locationRows").innerHTML=list.map((x,i)=>`
- <tr><td>${esc(x.zone)}</td><td>${esc(x.rack)}</td><td>${esc(x.shelf)}</td>
- <td>${x.used}/${x.capacity}</td><td>${x.free}</td>
- <td><button class="secondary" onclick="makeShelfQR(${locations.indexOf(x)})">QR</button></td></tr>`).join("")||'<tr><td colspan="6">Полки не найдены</td></tr>';
+
+ const list=locations.filter(x=>
+  (x.zone+" "+x.rack+" "+x.shelf).toLowerCase().includes(q)
+ );
+
+ document.getElementById("locationRows").innerHTML=list.map(x=>`
+  <tr>
+   <td>${esc(x.zone)}</td>
+   <td>${esc(x.rack)}</td>
+   <td>${esc(x.shelf)}</td>
+   <td>${x.used}/${x.capacity}</td>
+   <td>${x.free}</td>
+   <td><button class="secondary" onclick="makeShelfQR('${esc(x.zone)}','${esc(x.rack)}','${esc(x.shelf)}')">QR</button></td>
+  </tr>
+ `).join("")||'<tr><td colspan="6">Полки не найдены</td></tr>';
 }
-function makeShelfQR(i){
- const x=locations[i];
- const value="LEGO-SHELF|"+x.zone+"|"+x.rack+"|"+x.shelf;
+
+function makeShelfQR(zone,rack,shelf){
+ const value="LEGO-SHELF|"+zone+"|"+rack+"|"+shelf;
  const url="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(value);
+
  document.getElementById("shelfQRResult").innerHTML=`
- <h3>QR-код полки</h3><p>${esc(x.zone)} / ${esc(x.rack)} / ${esc(x.shelf)}</p>
- <img class="qr" src="${url}" alt="QR полки">
- <button class="secondary" onclick="window.open('${url}','_blank')">Открыть QR-код</button>`;
+  <h3>QR-код полки</h3>
+  <p>${esc(zone)} / ${esc(rack)} / ${esc(shelf)}</p>
+  <img class="qr" src="${url}" alt="QR полки">
+  <button class="secondary" onclick="window.open('${url}','_blank')">Открыть QR-код</button>
+ `;
 }
 
 function login(){
  if(document.getElementById("pin").value==="2468"){
-  adminMode=true;document.getElementById("loginBox").style.display="none";
-  document.getElementById("adminPanel").style.display="block";notify("Вход выполнен");
- }else notify("Неверный PIN");
+  adminMode=true;
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("adminPanel").style.display="block";
+  notify("Вход выполнен");
+ }else{
+  notify("Неверный PIN");
+ }
 }
+
 function logout(){
- adminMode=false;document.getElementById("loginBox").style.display="block";
+ adminMode=false;
+ document.getElementById("loginBox").style.display="block";
  document.getElementById("adminPanel").style.display="none";
  document.getElementById("pin").value="";
 }
+
 async function allocateProducts(){
  if(!adminMode)return;
- if(!confirm("Внимание! Все текущие адреса товаров будут заменены. Продолжить?"))return;
+
+ if(!confirm("Все текущие адреса товаров будут заменены. Продолжить?"))return;
+
  const out=document.getElementById("allocationResult");
  out.textContent="Распределяем товары...";
+
  try{
   const r=await api("allocateAll");
   if(!r.success)throw Error(r.error||"Ошибка распределения");
+
   out.innerHTML='<span class="good">'+esc(r.message)+'</span>';
   await loadAll();
- }catch(e){out.innerHTML='<span class="bad">'+esc(e.message)+'</span>'}
+  notify("Распределение завершено");
+ }catch(e){
+  out.innerHTML='<span class="bad">'+esc(e.message)+'</span>';
+ }
 }
+
 async function addProduct(){
  if(!adminMode)return;
+
  const name=document.getElementById("newName").value.trim();
  const barcode=document.getElementById("newBarcode").value.trim();
+
  if(!name||!barcode)return notify("Нужны название и штрихкод");
+
  try{
   const r=await api("addProduct",{
-   name,barcode,
+   name,
+   barcode,
    category:document.getElementById("newCategory").value,
    quantity:document.getElementById("newQuantity").value
   });
-  if(!r.success)throw Error(r.error);
-  notify("Товар добавлен");await loadProducts();
- }catch(e){notify(e.message)}
+
+  if(!r.success)throw Error(r.error||"Не удалось добавить товар");
+
+  notify("Товар добавлен");
+  await loadProducts();
+
+  document.getElementById("newName").value="";
+  document.getElementById("newBarcode").value="";
+  document.getElementById("newCategory").value="";
+  document.getElementById("newQuantity").value="1";
+
+ }catch(e){
+  notify(e.message);
+ }
 }
+
 async function addLocation(){
  if(!adminMode)return;
+
  try{
   const r=await api("addLocation",{
    zone:document.getElementById("newZone").value,
    rack:document.getElementById("newRack").value,
    shelf:document.getElementById("newShelf").value
   });
-  if(!r.success)throw Error(r.error);
-  notify("Полка добавлена");await loadLocations();
- }catch(e){notify(e.message)}
+
+  if(!r.success)throw Error(r.error||"Не удалось добавить полку");
+
+  notify("Полка добавлена");
+  await loadLocations();
+
+  document.getElementById("newZone").value="";
+  document.getElementById("newRack").value="";
+  document.getElementById("newShelf").value="";
+
+ }catch(e){
+  notify(e.message);
+ }
 }
 
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");
- document.getElementById(b.dataset.page).classList.add("active");
- if(b.dataset.page==="check")document.getElementById("customerQR").focus();
-}));
-document.getElementById("customerQR").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomerOrder()});
-document.getElementById("productScan").addEventListener("keydown",e=>{if(e.key==="Enter")verifyScannedProduct()});
+document.querySelectorAll("nav button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+
+  b.classList.add("active");
+  document.getElementById(b.dataset.page).classList.add("active");
+
+  if(b.dataset.page==="check"){
+   document.getElementById("customerQR").focus();
+  }
+ });
+});
+
+document.getElementById("customerQR").addEventListener("keydown",e=>{
+ if(e.key==="Enter")loadCustomerOrder();
+});
+
+document.getElementById("productScan").addEventListener("keydown",e=>{
+ if(e.key==="Enter")verifyScannedProduct();
+});
 
 loadAll();
 </script>
