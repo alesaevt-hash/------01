@@ -3,1285 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEGO COSMO CITY — WAREHOUSE</title>
+<title>7 Е — Наша гимназия</title>
 <style>
-:root{
- --bg:#10141c;--panel:#1a2230;--panel2:#263246;
- --line:#354258;--text:#f4f6fa;--muted:#a3afbf;
- --yellow:#f3c63c;--green:#35c58b;--red:#ed6262
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 24px;background:#171e29;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:800;letter-spacing:1px}
-.brand span{color:var(--yellow)}
-.sub{font-size:12px;color:var(--muted);margin-top:5px}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-nav{width:225px;flex-shrink:0;background:#141a24;padding:15px 10px;border-right:1px solid var(--line)}
-nav button{width:100%;text-align:left;padding:13px;margin:3px 0;background:none;border:0;border-radius:8px;color:#d1d8e2;cursor:pointer}
-nav button.active,nav button:hover{background:var(--panel2);color:var(--yellow)}
-main{width:100%;max-width:1500px;margin:auto;padding:25px}
-.page{display:none}.page.active{display:block}
-h1{font-size:25px;margin:0 0 8px}
-h3{margin-top:0}
-.desc,.muted{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:20px 0}
-.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:14px}
-.card small{color:var(--muted)}
-.number{font-size:29px;font-weight:800;margin-top:9px}
-input,select{background:#111722;color:white;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;min-width:0}
-input{width:100%}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row input,.row select{flex:1}
-button{cursor:pointer}
-.primary,.secondary,.danger,.success,.warning{padding:12px 15px;border-radius:8px;font-weight:700;border:0}
-.primary{background:var(--yellow);color:#171717}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
-.danger{background:#692f38;color:white}
-.success{background:#176c50;color:white}
-.warning{background:#72551a;color:white}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
-td,th{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}
-.result{background:#111722;border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:14px;min-height:55px}
-.good{color:var(--green)}.bad{color:var(--red)}
-.scaninput{font-size:21px;padding:17px}
-.qr{display:block;width:210px;height:210px;object-fit:contain;background:white;padding:8px;border-radius:8px;margin:12px 0}
-.item{padding:14px 0;border-bottom:1px solid var(--line)}
-.progress{height:7px;background:#303b4c;border-radius:10px;overflow:hidden;margin-top:7px}
-.progress div{height:100%;background:var(--green)}
-.location-card{background:#263246;border:1px solid #43536b;border-radius:9px;padding:13px;margin:10px 0}
-.location-title{color:var(--yellow);font-size:12px;font-weight:bold;letter-spacing:1px}
-.location-address{font-size:19px;font-weight:bold;color:var(--green);margin-top:8px;line-height:1.5}
-.location-missing{color:var(--red)}
-#toast{position:fixed;bottom:20px;right:20px;background:#263246;padding:14px 18px;border-radius:9px;display:none;max-width:90%;z-index:10}
-@media(max-width:720px){
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;padding:7px}
- nav button{width:auto;min-width:max-content;margin:2px}
- main{padding:15px}
- header{padding:15px}
-}
+body{margin:0;background:#101827;color:#f4f6fa;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:#3978e8;color:white}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #39465c;background:#1c293b;color:white;margin:6px 0 12px}
+h1,h2,h3,p{margin-top:0}
+.muted{color:#9eacc0;font-size:13px}
+.card{background:#1a2638;border:1px solid #2b3a50;border-radius:16px;padding:18px;margin-bottom:14px}
+.hidden{display:none!important}
+#login{max-width:420px;margin:12vh auto;padding:20px}
+#app{max-width:1100px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-size:23px;font-weight:bold}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#26364d}
+.tabs button.active{background:#3978e8}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:14px}
+.chatlist button{display:block;width:100%;text-align:left;margin:5px 0;background:#26364d}
+.chatlist button.active{background:#3978e8}
+#messages{height:390px;overflow:auto;background:#111c2b;border-radius:12px;padding:12px;margin:12px 0}
+.msg{background:#26364d;padding:10px 12px;border-radius:12px;margin:8px 0;max-width:85%;overflow-wrap:anywhere}
+.msg.mine{margin-left:auto;background:#28549a}
+.msg small{display:block;color:#b7c6dc;margin-bottom:5px}
+.sendrow{display:flex;gap:8px}
+.sendrow input{margin:0}
+.sendrow button{white-space:nowrap}
+.notice{background:#3a3020;color:#ffe2a6;padding:12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.item{padding:12px;border-bottom:1px solid #344258}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+@media(max-width:650px){.layout{grid-template-columns:1fr}#messages{height:55vh}.brand{font-size:19px}}
 </style>
 </head>
 <body>
 
-<header>
- <div class="brand">LEGO COSMO CITY <span>WAREHOUSE</span></div>
- <div class="sub">СИСТЕМА УПРАВЛЕНИЯ СКЛАДОМ</div>
-</header>
-
-<div class="layout">
-<nav>
- <button class="active" data-page="home">⌂ Главная</button>
- <button data-page="catalog">▦ Каталог</button>
- <button data-page="orders">＋ Заказы</button>
- <button data-page="check">▣ Выдача заказов</button>
- <button data-page="returns">↩ Возврат</button>
- <button data-page="locations">▤ Полки склада</button>
- <button data-page="admin">⚙ Администратор</button>
-</nav>
-
-<main>
-
-<section class="page active" id="home">
- <h1>Панель управления</h1>
- <p class="desc">LEGO COSMO CITY — складской центр</p>
- <div class="cards">
-  <div class="card"><small>Товаров</small><div class="number" id="statProducts">—</div></div>
-  <div class="card"><small>Всего единиц</small><div class="number" id="statUnits">—</div></div>
-  <div class="card"><small>Зон</small><div class="number" id="statZones">—</div></div>
-  <div class="card"><small>Полок</small><div class="number" id="statShelves">—</div></div>
- </div>
- <div class="box">
-  <h3>Подключение к базе</h3>
-  <p id="connection" class="muted">Подключение...</p>
-  <button class="primary" onclick="loadAll()">Обновить данные</button>
- </div>
- <div class="box">
-  <h3>Проверка звука</h3>
-  <p class="muted">Непрерывный звонкий сигнал в течение пяти секунд.</p>
-  <button class="warning" onclick="testSound()">▶ Проверить звук</button>
-  <p id="soundStatus" class="muted"></p>
- </div>
-</section>
-
-<section class="page" id="catalog">
- <h1>Каталог LEGO</h1>
- <p class="desc">Поиск по названию и штрихкоду</p>
- <div class="row">
-  <input id="search" placeholder="Поиск товара..." oninput="renderProducts()">
-  <button class="secondary" onclick="loadProducts()">Обновить</button>
- </div>
- <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table>
-   <thead><tr><th>Название</th><th>Штрихкод</th><th>Кол-во</th><th>Место</th></tr></thead>
-   <tbody id="productRows"></tbody>
-  </table>
- </div>
-</section>
-
-<!-- СОЗДАНИЕ ЗАКАЗА СОХРАНЕНО В ПРЕЖНЕМ ВИДЕ -->
-<section class="page" id="orders">
- <h1>Создание заказа</h1>
- <p class="desc">Создай заказ и выдай клиенту QR-код</p>
- <div class="box">
-  <div class="formgrid">
-   <input id="customerName" placeholder="Имя клиента">
-   <select id="customerType">
-    <option>Посетитель</option>
-    <option>Сотрудник</option>
-    <option>Администратор</option>
-   </select>
-  </div>
-  <div class="formgrid">
-   <select id="chooseProduct"></select>
-   <input id="chooseQty" type="number" min="1" value="1">
-   <button class="primary" onclick="addCart()">Добавить</button>
-  </div>
-  <h3>Состав заказа</h3>
-  <div id="cart">Заказ пока пустой</div>
-  <button class="primary" onclick="createOrder()">Создать заказ и QR-код</button>
-  <div class="result" id="createdOrder">Здесь появится QR-код клиента</div>
- </div>
-</section>
-
-<section class="page" id="check">
- <h1>Выдача заказа</h1>
- <p class="desc">Открой заказ по QR-коду, затем собирай товары по указанным адресам</p>
-
- <div class="box">
-  <h3>1. Сканирование QR-кода клиента</h3>
-  <input id="customerQR" class="scaninput" placeholder="Сканируй QR-код заказа" autocomplete="off">
-  <button class="primary" style="margin-top:10px" onclick="loadCustomerOrder()">Открыть заказ</button>
-  <div id="customerOrder" class="result">Ожидание QR-кода клиента</div>
- </div>
-
- <div class="box">
-  <h3>2. Сканирование товара</h3>
-  <input id="productScan" class="scaninput" placeholder="Сканируй штрихкод товара" autocomplete="off">
-  <button class="primary" style="margin-top:10px" onclick="verifyScannedProduct()">Проверить товар</button>
-  <div id="verificationResult" class="result">Сначала открой заказ клиента</div>
-  <button class="danger" style="margin-top:14px" onclick="finishReceiving()">Завершить приёмку</button>
-  <p class="muted">Завершение изменяет статус заказа. Перед нажатием проверь, что все товары обработаны.</p>
- </div>
-</section>
-
-<section class="page" id="returns">
- <h1>Возврат товара</h1>
- <p class="desc">Выбери конкретный товар или просто отсканируй его штрихкод.</p>
- <div class="box">
-  <h3>1. Выбор товара</h3>
-  <select id="returnSelect" onchange="selectReturnProduct()">
-   <option value="">Загрузка каталога...</option>
-  </select>
-  <h3 style="margin-top:20px">2. Сканирование штрихкода</h3>
-  <input id="returnBarcode" class="scaninput" placeholder="Отсканируй штрихкод товара" autocomplete="off">
-  <button class="success" style="margin-top:10px" onclick="returnProduct()">Вернуть товар на полку</button>
-  <div id="returnResult" class="result">Ожидание возврата</div>
- </div>
-</section>
-
-<section class="page" id="locations">
- <h1>Полки склада</h1>
- <p class="desc">Зоны, стеллажи и полки. Максимум 10 разных товаров на полке.</p>
- <div class="row">
-  <input id="shelfSearch" placeholder="Поиск зоны или полки..." oninput="renderLocations()">
-  <button class="secondary" onclick="loadLocations()">Обновить</button>
- </div>
- <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table>
-   <thead><tr><th>Зона</th><th>Стеллаж</th><th>Полка</th><th>Занято</th><th>Свободно</th><th>QR</th></tr></thead>
-   <tbody id="locationRows"></tbody>
-  </table>
- </div>
- <div id="shelfQRResult" class="result">Нажми QR у нужной полки, чтобы создать код</div>
-</section>
-
-<section class="page" id="admin">
- <h1>Администратор</h1>
- <p class="desc">Управление товарами и размещением</p>
- <div class="box" id="loginBox">
-  <h3>Вход</h3>
-  <div class="row">
-   <input id="pin" type="password" placeholder="PIN-код">
-   <button class="primary" onclick="login()">Войти</button>
-  </div>
-  <p class="muted">Демонстрационный PIN: 2468. Это не защищённая авторизация.</p>
- </div>
-
- <div id="adminPanel" style="display:none">
-  <div class="box">
-   <h3>Распределение товаров по полкам</h3>
-   <p class="muted">Текущие адреса товаров будут заменены. Максимум 10 разных товаров на одной полке.</p>
-   <button class="primary" onclick="allocateProducts()">РАСПРЕДЕЛИТЬ ТОВАРЫ ПО МЕСТАМ</button>
-   <div id="allocationResult" class="result">Ожидание команды</div>
-  </div>
-  <div class="box">
-   <h3>Добавить товар</h3>
-   <div class="formgrid">
-    <input id="newName" placeholder="Название">
-    <input id="newBarcode" placeholder="Штрихкод">
-    <input id="newCategory" placeholder="Категория">
-    <input id="newQuantity" type="number" min="1" value="1">
-   </div>
-   <button class="primary" onclick="addProduct()">Добавить товар</button>
-  </div>
-  <div class="box">
-   <h3>Добавить полку</h3>
-   <div class="formgrid">
-    <input id="newZone" placeholder="Зона, например LEGO-16">
-    <input id="newRack" placeholder="Стеллаж, например 01">
-    <input id="newShelf" placeholder="Полка, например 15">
-   </div>
-   <button class="primary" onclick="addLocation()">Добавить полку</button>
-  </div>
-  <button class="secondary" onclick="loadAll()">Обновить данные</button>
-  <button class="danger" onclick="logout()">Выйти</button>
- </div>
-</section>
-
-</main>
+<div id="login" class="card">
+  <div class="brand">🏫 7 Е — Наша гимназия</div>
+  <p class="muted">Единая система нашего класса</p>
+  <h2>Вход в аккаунт</h2>
+  <label>Логин</label>
+  <input id="loginName" autocomplete="username" placeholder="Твой логин">
+  <label>Пароль</label>
+  <input id="loginPass" type="password" autocomplete="current-password" placeholder="Твой пароль">
+  <button style="width:100%" onclick="login()">Войти</button>
+  <p id="loginError" class="muted"></p>
 </div>
-<div id="toast"></div>
+
+<div id="app" class="hidden">
+  <header>
+    <div>
+      <div class="brand">🏫 7 Е — Наша гимназия</div>
+      <div class="muted" id="welcome"></div>
+    </div>
+    <button onclick="logout()">Выйти</button>
+  </header>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('chat',this)">💬 Чаты</button>
+    <button onclick="showTab('home',this)">🏠 Главная</button>
+    <button onclick="showTab('homework',this)">📚 Домашнее задание</button>
+    <button onclick="showTab('schedule',this)">📅 Расписание</button>
+    <button onclick="showTab('announcements',this)">📢 Объявления</button>
+    <button id="adminTab" class="hidden" onclick="showTab('admin',this)">⚙️ Администрирование</button>
+  </div>
+
+  <section id="tab-chat">
+    <div class="notice">Обратите внимание: администратор системы имеет техническую возможность просматривать личные диалоги. Сообщения нельзя редактировать или удалять.</div>
+    <div class="layout">
+      <div class="card chatlist">
+        <h3>Чаты</h3>
+        <button id="generalButton" class="active" onclick="openChat('GENERAL','Общий чат')">👥 Общий чат класса</button>
+        <h3 style="margin-top:20px">Личные сообщения</h3>
+        <select id="recipient" onchange="startDM()">
+          <option value="">Выбери ученика</option>
+        </select>
+        <div id="adminDialogs"></div>
+      </div>
+      <div class="card">
+        <h3 id="chatTitle">Общий чат класса</h3>
+        <div id="messages"></div>
+        <div class="sendrow">
+          <input id="messageText" placeholder="Написать сообщение..." maxlength="2000" onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-home" class="hidden">
+    <div class="card"><h2>Добро пожаловать!</h2><p>Это цифровое пространство нашего 7 Е класса.</p><div id="todayDuty"></div></div>
+    <div class="card"><h3>Последние объявления</h3><div id="homeAnnouncements"></div></div>
+  </section>
+
+  <section id="tab-homework" class="hidden">
+    <div class="card"><h2>Домашние задания</h2><div id="homeworkList"></div></div>
+  </section>
+
+  <section id="tab-schedule" class="hidden">
+    <div class="card"><h2>Расписание</h2><div id="scheduleList"></div></div>
+  </section>
+
+  <section id="tab-announcements" class="hidden">
+    <div class="card"><h2>Объявления</h2><div id="announcementList"></div></div>
+  </section>
+
+  <section id="tab-admin" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <h3>Создать аккаунт</h3>
+        <input id="newLogin" placeholder="Логин">
+        <input id="newName" placeholder="Имя и фамилия">
+        <input id="newPassword" type="password" placeholder="Пароль (от 8 символов)">
+        <select id="newRole">
+          <option value="student">Ученик</option>
+          <option value="teacher">Классный руководитель</option>
+          <option value="admin">Администратор</option>
+        </select>
+        <button onclick="createUser()">Создать аккаунт</button>
+      </div>
+      <div class="card">
+        <h3>Новое объявление</h3>
+        <input id="announcementTitle" placeholder="Заголовок">
+        <textarea id="announcementText" placeholder="Текст объявления"></textarea>
+        <button onclick="addAnnouncement()">Опубликовать</button>
+      </div>
+      <div class="card">
+        <h3>Добавить домашнее задание</h3>
+        <input id="hwDate" type="date">
+        <input id="hwSubject" placeholder="Предмет">
+        <textarea id="hwTask" placeholder="Задание"></textarea>
+        <button onclick="addHomework()">Добавить</button>
+      </div>
+      <div class="card">
+        <h3>Добавить дежурство</h3>
+        <input id="dutyDate" type="date">
+        <select id="dutyStudent"></select>
+        <input id="dutyComment" placeholder="Комментарий">
+        <button onclick="addDuty()">Назначить</button>
+      </div>
+      <div class="card">
+        <h3>Добавить урок</h3>
+        <select id="lessonDay">
+          <option>Понедельник</option><option>Вторник</option>
+          <option>Среда</option><option>Четверг</option><option>Пятница</option>
+        </select>
+        <input id="lessonNumber" placeholder="Номер урока">
+        <input id="lessonSubject" placeholder="Предмет">
+        <input id="lessonRoom" placeholder="Кабинет">
+        <button onclick="addLesson()">Добавить урок</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Пользователи</h3>
+      <div id="userList"></div>
+    </div>
+    <div class="card">
+      <h3>Личные диалоги (администратор)</h3>
+      <div id="dialogList"></div>
+    </div>
+  </section>
+</div>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbxh5yWTuBSlqOlbGe1ZG45dxYfwyWY33X6jBdFSnZMfwNxoIVfMO0uN-Lob-m7Y6bsK1A/exec";
+let TOKEN = '';
+let ME = null;
+let DATA = null;
+let CURRENT_CHAT = 'GENERAL';
+let CURRENT_TITLE = 'Общий чат класса';
+let POLL = null;
 
-let products=[];
-let locations=[];
-let cart=[];
-let currentOrder=null;
-let adminMode=false;
+function call(name,...args){
+  return new Promise((resolve,reject)=>{
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(e=>reject(new Error(e.message || String(e))))[name](...args);
+  });
+}
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function error(e){alert(e.message || String(e));}
 
-function api(action,params={}){
- return new Promise((resolve,reject)=>{
-  const cb="wh_"+Date.now()+"_"+Math.floor(Math.random()*99999);
-  const script=document.createElement("script");
-  const query=new URLSearchParams({action,...params,callback:cb});
-  const timer=setTimeout(()=>{
-   clean();
-   reject(new Error("Сервер не ответил. Проверь публикацию Apps Script."));
-  },20000);
-  function clean(){
-   clearTimeout(timer);
-   delete window[cb];
-   script.remove();
+async function login(){
+  const l=document.getElementById('loginName').value;
+  const p=document.getElementById('loginPass').value;
+  try{
+    const r=await call('apiLogin',l,p);
+    TOKEN=r.token; ME=r.user;
+    sessionStorage.setItem('classToken',TOKEN);
+    await startApp();
+  }catch(e){
+    document.getElementById('loginError').textContent=e.message;
   }
-  window[cb]=data=>{
-   clean();
-   resolve(data);
-  };
-  script.onerror=()=>{
-   clean();
-   reject(new Error("Ошибка соединения с сервером"));
-  };
-  script.src=API+"?"+query.toString();
-  document.body.appendChild(script);
- });
 }
-
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function notify(t){
- const x=document.getElementById("toast");
- x.textContent=t;
- x.style.display="block";
- setTimeout(()=>x.style.display="none",3500);
-}
-
-/* ЗВУКИ */
-let audioContext=null;
-function getAudio(){
- audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
- if(audioContext.state==="suspended")audioContext.resume();
- return audioContext;
-}
-function sound(freq,duration,volume=.75){
- try{
-  const c=getAudio();
-  const o=c.createOscillator();
-  const g=c.createGain();
-  o.type="sine";
-  o.frequency.value=freq;
-  g.gain.setValueAtTime(.0001,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(volume,c.currentTime+.012);
-  g.gain.setValueAtTime(volume,c.currentTime+duration/1000-.025);
-  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration/1000);
-  o.connect(g);g.connect(c.destination);
-  o.start();o.stop(c.currentTime+duration/1000);
- }catch(e){notify("Не удалось включить звук");}
-}
-function goodSound(){
- sound(1350,190,.65);
-}
-function badSound(){
- // Звонкий двойной сигнал вместо глухого низкого звука.
- sound(1450,220,.85);
- setTimeout(()=>sound(1850,220,.85),300);
-}
-function testSound(){
- try{
-  const c=getAudio();
-  const o=c.createOscillator();
-  const g=c.createGain();
-  o.type="sine";
-  o.frequency.value=1550;
-  g.gain.setValueAtTime(.0001,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(.7,c.currentTime+.04);
-  g.gain.setValueAtTime(.7,c.currentTime+4.9);
-  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+5);
-  o.connect(g);g.connect(c.destination);
-  o.start();o.stop(c.currentTime+5);
-  document.getElementById("soundStatus").textContent="Звуковой сигнал включён на 5 секунд.";
- }catch(e){notify("Разреши воспроизведение звука и попробуй ещё раз");}
-}
-
-function nameOf(p){return p.name||p["Название"]||""}
-function barcodeOf(p){return String(p.barcode||p["Штрихкод"]||"")}
-function qtyOf(p){return Number(p.quantity??p["Количество"]??0)}
-function placeOf(p){
- const parts=[p.zone||p["Зона"],p.rack||p["Стеллаж"],p.shelf||p["Полка"],p.cell||p["Ячейка"]].filter(Boolean);
- return parts.length?parts.join(" / "):"Место не назначено";
-}
-
-async function loadAll(){
- try{
-  await Promise.all([loadProducts(),loadLocations()]);
-  document.getElementById("connection").innerHTML='<span class="good">● Подключено</span>';
- }catch(e){
-  document.getElementById("connection").innerHTML='<span class="bad">● '+esc(e.message)+'</span>';
- }
-}
-async function loadProducts(){
- const r=await api("products");
- if(!r.success)throw Error(r.error||r.message||"Не удалось загрузить товары");
- products=r.products||[];
- renderProducts();fillProductSelect();fillReturnSelect();stats();
-}
-async function loadLocations(){
- const r=await api("locations");
- if(!r.success)throw Error(r.error||r.message||"Не удалось загрузить полки");
- locations=r.locations||[];
- renderLocations();stats();
-}
-function stats(){
- document.getElementById("statProducts").textContent=products.length;
- document.getElementById("statUnits").textContent=products.reduce((s,p)=>s+qtyOf(p),0);
- document.getElementById("statZones").textContent=new Set(locations.map(x=>x.zone)).size;
- document.getElementById("statShelves").textContent=locations.length;
-}
-function renderProducts(){
- const q=(document.getElementById("search")?.value||"").toLowerCase();
- const list=products.filter(p=>(nameOf(p)+" "+barcodeOf(p)).toLowerCase().includes(q));
- document.getElementById("productRows").innerHTML=list.map(p=>`
- <tr><td>${esc(nameOf(p))}</td><td>${esc(barcodeOf(p))}</td>
- <td>${qtyOf(p)}</td><td>${esc(placeOf(p))}</td></tr>
- `).join("")||'<tr><td colspan="4">Ничего не найдено</td></tr>';
-}
-function fillProductSelect(){
- document.getElementById("chooseProduct").innerHTML=products.map((p,i)=>
- `<option value="${i}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`).join("");
-}
-function fillReturnSelect(){
- const s=document.getElementById("returnSelect");
- s.innerHTML='<option value="">Выбери товар из каталога</option>'+
- products.map(p=>`<option value="${esc(barcodeOf(p))}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`).join("");
-}
-function addCart(){
- const p=products[Number(document.getElementById("chooseProduct").value)];
- const quantity=Math.floor(Number(document.getElementById("chooseQty").value));
- if(!p||quantity<1)return notify("Выбери товар и количество");
- const existing=cart.find(x=>barcodeOf(x.product)===barcodeOf(p));
- if(existing)existing.quantity+=quantity;
- else cart.push({product:p,quantity});
- renderCart();
-}
-function renderCart(){
- document.getElementById("cart").innerHTML=cart.length?
- cart.map((x,i)=>`<div class="item">${esc(nameOf(x.product))} — ${x.quantity}
- <button class="secondary" onclick="removeCart(${i})">Убрать</button></div>`).join(""):"Заказ пока пустой";
-}
-function removeCart(i){cart.splice(i,1);renderCart();}
-
-/* СОЗДАНИЕ ЗАКАЗА — СТАРЫЙ ФОРМАТ */
-async function createOrder(){
- if(!cart.length)return notify("Добавь товары в заказ");
- const name=document.getElementById("customerName").value.trim();
- if(!name)return notify("Укажи имя клиента");
- const items=cart.map(x=>({barcode:barcodeOf(x.product),quantity:x.quantity}));
- try{
-  const r=await api("createOrder",{
-   name,
-   type:document.getElementById("customerType").value,
-   items:JSON.stringify(items)
-  });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось создать заказ");
-  const id=r.orderId||r.id;
-  if(!id)throw Error("Сервер не вернул номер заказа");
-  const qr="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(id);
-  document.getElementById("createdOrder").innerHTML=`
-   <h3 class="good">Заказ создан!</h3>
-   <p>Номер заказа: <b>${esc(id)}</b></p>
-   <img class="qr" src="${qr}" alt="QR заказа">
-   <p class="muted">Покажи этот QR-код при проверке заказа.</p>
-   <button class="secondary" onclick="window.open('${qr}','_blank')">Открыть QR-код</button>`;
-  cart=[];renderCart();notify("Заказ создан");
- }catch(e){notify(e.message);}
-}
-
-function renderOrder(r){
- const order=r.order||{};
- const items=r.items||order.items||[];
- document.getElementById("customerOrder").innerHTML=`
-  <h3 class="good">Заказ найден</h3>
-  <p>Номер: <b>${esc(order.id||order.orderId||"")}</b></p>
-  <p>Клиент: <b>${esc(order.name||"")}</b></p>
-  <p>Статус: <b>${esc(order.status||"")}</b></p>
-  <h3>Товары заказа</h3>
-  ${items.map(x=>{
-   const place=placeOf(x),assigned=place!=="Место не назначено";
-   const percent=x.quantity>0?Math.min(100,(x.scanned||0)/x.quantity*100):0;
-   return `<div class="item">
-    <h3>${esc(x.name)}</h3>
-    <p>Штрихкод: <b>${esc(x.barcode)}</b></p>
-    <div class="location-card">
-     <div class="location-title">МЕСТО ХРАНЕНИЯ</div>
-     <div class="location-address ${assigned?"":"location-missing"}">${esc(place)}</div>
-     ${assigned?"":'<small class="bad">Товару не назначено место.</small>'}
-    </div>
-    <p>Нужно: <b>${x.quantity}</b> · Проверено: <b>${x.scanned||0}</b></p>
-    <div class="progress"><div style="width:${percent}%"></div></div>
-   </div>`;
-  }).join("")}`;
- document.getElementById("verificationResult").textContent="Заказ открыт. Сканируй штрихкод товара.";
-}
-async function loadCustomerOrder(){
- const scanned=document.getElementById("customerQR").value.trim();
- if(!scanned)return notify("Сначала сканируй QR-код клиента");
- const match=scanned.match(/ORD-[A-Z0-9]+/i);
- const orderId=match?match[0].toUpperCase():scanned;
- try{
-  const r=await api("getOrder",{orderId});
-  if(!r.success)throw Error(r.error||r.message||"Заказ не найден");
-  currentOrder=r;renderOrder(r);notify("Заказ загружен");
-  document.getElementById("productScan").focus();
- }catch(e){
-  currentOrder=null;
-  document.getElementById("customerOrder").textContent=e.message;
-  badSound();
- }
-}
-async function verifyScannedProduct(){
- if(!currentOrder)return notify("Сначала отсканируй QR-код клиента");
- const barcode=document.getElementById("productScan").value.trim();
- if(!barcode)return notify("Сначала сканируй штрихкод товара");
- try{
-  const r=await api("verifyProduct",{orderId:currentOrder.order.id||currentOrder.order.orderId,barcode});
-  if(!r.success)throw Error(r.error||r.message||"Ошибка проверки");
-  if(r.correct){
-   goodSound();
-   document.getElementById("verificationResult").innerHTML=
-   `<h3 class="good">✓ ПРАВИЛЬНЫЙ ТОВАР</h3><b>${esc(r.product||"")}</b><p>${esc(r.message||"")}</p>
-   ${r.complete?'<h3 class="good">ЗАКАЗ ПОЛНОСТЬЮ СОБРАН!</h3>':""}`;
-  }else{
-   badSound();
-   document.getElementById("verificationResult").innerHTML=
-   `<h3 class="bad">✕ НЕ ТОТ ТОВАР</h3><p>${esc(r.message||"")}</p>`;
+async function startApp(){
+  try{
+    DATA=await call('apiGetData',TOKEN);
+    ME=DATA.user;
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    document.getElementById('welcome').textContent=ME.name+' · '+roleName(ME.role);
+    document.getElementById('adminTab').classList.toggle('hidden',ME.role!=='admin');
+    fillUsers();
+    renderData();
+    if(ME.role==='admin')loadAdmin();
+    await openChat('GENERAL','Общий чат класса');
+    if(POLL)clearInterval(POLL);
+    POLL=setInterval(()=>refreshMessages(),4000);
+  }catch(e){
+    sessionStorage.removeItem('classToken');
+    TOKEN='';
+    document.getElementById('login').classList.remove('hidden');
+    error(e);
   }
-  document.getElementById("productScan").value="";
-  const refreshed=await api("getOrder",{orderId:currentOrder.order.id||currentOrder.order.orderId});
-  if(refreshed.success){currentOrder=refreshed;renderOrder(refreshed);}
-  document.getElementById("productScan").focus();
- }catch(e){badSound();notify(e.message);}
 }
-
-/* ЗАВЕРШЕНИЕ ПРИЁМКИ */
-async function finishReceiving(){
- if(!currentOrder)return notify("Сначала открой заказ");
- const orderId=currentOrder.order.id||currentOrder.order.orderId;
- if(!confirm("Завершить приёмку заказа "+orderId+"?"))return;
- try{
-  const r=await api("finishOrder",{orderId});
-  if(!r.success)throw Error(r.error||r.message||"Не удалось завершить приёмку");
-  goodSound();
-  notify(r.message||"Приёмка завершена");
-  await loadCustomerOrder();
- }catch(e){badSound();notify(e.message);}
+function roleName(r){return r==='admin'?'Администратор':r==='teacher'?'Классный руководитель':'Ученик';}
+async function logout(){
+  try{await call('apiLogout',TOKEN)}catch(e){}
+  if(POLL)clearInterval(POLL);
+  TOKEN='';ME=null;sessionStorage.removeItem('classToken');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
 }
-
-/* ВОЗВРАТ ТОВАРА */
-function selectReturnProduct(){
- document.getElementById("returnBarcode").value=document.getElementById("returnSelect").value;
- document.getElementById("returnBarcode").focus();
+function showTab(tab,btn){
+  document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
 }
-async function returnProduct(){
- const barcode=document.getElementById("returnBarcode").value.trim();
- if(!barcode)return notify("Выбери товар или отсканируй штрихкод");
- if(!confirm("Подтвердить возврат одной единицы этого товара на склад?"))return;
- try{
-  const r=await api("returnProduct",{barcode});
-  if(!r.success)throw Error(r.error||r.message||"Не удалось выполнить возврат");
-  goodSound();
-  document.getElementById("returnResult").innerHTML=`
-   <h3 class="good">✓ ТОВАР ВОЗВРАЩЁН</h3>
-   <p><b>${esc(r.name||"Товар")}</b></p>
-   <p>Штрихкод: ${esc(barcode)}</p>
-   <div class="location-card">
-    <div class="location-title">СКЛАДСКОЕ МЕСТО</div>
-    <div class="location-address">${esc([r.zone,r.rack,r.shelf,r.cell].filter(Boolean).join(" / ")||"Место не назначено")}</div>
-   </div>`;
-  document.getElementById("returnBarcode").value="";
-  document.getElementById("returnSelect").value="";
-  await loadProducts();
- }catch(e){
-  badSound();
-  document.getElementById("returnResult").innerHTML='<span class="bad">'+esc(e.message)+'</span>';
- }
-}
-
-function renderLocations(){
- const q=(document.getElementById("shelfSearch")?.value||"").toLowerCase();
- const list=locations.filter(x=>(x.zone+" "+x.rack+" "+x.shelf).toLowerCase().includes(q));
- document.getElementById("locationRows").innerHTML=list.map(x=>`
- <tr><td>${esc(x.zone)}</td><td>${esc(x.rack)}</td><td>${esc(x.shelf)}</td>
- <td>${x.used}/${x.capacity}</td><td>${x.free}</td>
- <td><button class="secondary" onclick="makeShelfQR('${esc(x.zone)}','${esc(x.rack)}','${esc(x.shelf)}')">QR</button></td></tr>
- `).join("")||'<tr><td colspan="6">Полки не найдены</td></tr>';
-}
-function makeShelfQR(zone,rack,shelf){
- const value="LEGO-SHELF|"+zone+"|"+rack+"|"+shelf;
- const url="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(value);
- document.getElementById("shelfQRResult").innerHTML=`
- <h3>QR-код полки</h3><p>${esc(zone)} / ${esc(rack)} / ${esc(shelf)}</p>
- <img class="qr" src="${url}" alt="QR полки">
- <button class="secondary" onclick="window.open('${url}','_blank')">Открыть QR-код</button>`;
-}
-
-function login(){
- if(document.getElementById("pin").value==="2468"){
-  adminMode=true;
-  document.getElementById("loginBox").style.display="none";
-  document.getElementById("adminPanel").style.display="block";
-  notify("Вход выполнен");
- }else notify("Неверный PIN");
-}
-function logout(){
- adminMode=false;
- document.getElementById("loginBox").style.display="block";
- document.getElementById("adminPanel").style.display="none";
- document.getElementById("pin").value="";
-}
-async function allocateProducts(){
- if(!adminMode)return;
- if(!confirm("Все текущие адреса товаров будут заменены. Продолжить?"))return;
- const out=document.getElementById("allocationResult");
- out.textContent="Распределяем товары...";
- try{
-  const r=await api("allocateAll");
-  if(!r.success)throw Error(r.error||r.message||"Ошибка распределения");
-  out.innerHTML='<span class="good">'+esc(r.message||"Распределение завершено")+'</span>';
-  await loadAll();notify("Распределение завершено");
- }catch(e){out.innerHTML='<span class="bad">'+esc(e.message)+'</span>';}
-}
-async function addProduct(){
- if(!adminMode)return;
- const name=document.getElementById("newName").value.trim();
- const barcode=document.getElementById("newBarcode").value.trim();
- if(!name||!barcode)return notify("Нужны название и штрихкод");
- try{
-  const r=await api("addProduct",{
-   name,barcode,
-   category:document.getElementById("newCategory").value,
-   quantity:document.getElementById("newQuantity").value
+function fillUsers(){
+  const select=document.getElementById('recipient');
+  const duty=document.getElementById('dutyStudent');
+  select.innerHTML='<option value="">Выбери ученика</option>';
+  duty.innerHTML='';
+  DATA.users.filter(u=>u.role!=='teacher').forEach(u=>{
+    const o=document.createElement('option');o.value=u.id;o.textContent=u.name;select.appendChild(o);
+    const d=document.createElement('option');d.value=u.id;d.textContent=u.name;duty.appendChild(d);
   });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось добавить товар");
-  notify("Товар добавлен");await loadProducts();
-  document.getElementById("newName").value="";
-  document.getElementById("newBarcode").value="";
-  document.getElementById("newCategory").value="";
-  document.getElementById("newQuantity").value="1";
- }catch(e){notify(e.message);}
 }
-async function addLocation(){
- if(!adminMode)return;
- try{
-  const r=await api("addLocation",{
-   zone:document.getElementById("newZone").value,
-   rack:document.getElementById("newRack").value,
-   shelf:document.getElementById("newShelf").value
-  });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось добавить полку");
-  notify("Полка добавлена");await loadLocations();
-  document.getElementById("newZone").value="";
-  document.getElementById("newRack").value="";
-  document.getElementById("newShelf").value="";
- }catch(e){notify(e.message);}
+function renderData(){
+  const a=DATA.announcements||[];
+  const h=DATA.homework||[];
+  const s=DATA.schedule||[];
+  const d=DATA.duties||[];
+  document.getElementById('homeAnnouncements').innerHTML=a.slice(0,5).map(r=>`<div class="item"><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div>`).join('')||'<p class="muted">Объявлений пока нет.</p>';
+  document.getElementById('announcementList').innerHTML=a.map(r=>`<div class="item"><b>${esc(r[1])}</b><p>${esc(r[2])}</p><small class="muted">${esc(r[3])}</small></div>`).join('')||'<p>Объявлений пока нет.</p>';
+  document.getElementById('homeworkList').innerHTML=h.map(r=>`<div class="item"><b>${esc(r[2])}</b> · ${esc(r[1])}<p>${esc(r[3])}</p></div>`).join('')||'<p>Домашних заданий пока нет.</p>';
+  document.getElementById('scheduleList').innerHTML=s.map(r=>`<div class="item">${esc(r[1])} · Урок ${esc(r[2])}: <b>${esc(r[3])}</b> · Кабинет ${esc(r[4])}</div>`).join('')||'<p>Расписание пока не добавлено.</p>';
+  const today=new Date().toLocaleDateString('en-CA');
+  const mine=d.filter(r=>String(r[1]).slice(0,10)===today&&String(r[2])===ME.id);
+  document.getElementById('todayDuty').innerHTML=mine.length?'<h3>🔔 Сегодня ты дежурный(-ая)!</h3>':'<p class="muted">На сегодня дежурство тебе не назначено.</p>';
 }
-
-document.querySelectorAll("nav button").forEach(b=>{
- b.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  document.getElementById(b.dataset.page).classList.add("active");
-  if(b.dataset.page==="check")document.getElementById("customerQR").focus();
-  if(b.dataset.page==="returns")loadProducts().catch(e=>notify(e.message));
- });
+async function openChat(id,title){
+  CURRENT_CHAT=id;CURRENT_TITLE=title;
+  document.getElementById('chatTitle').textContent=title;
+  document.getElementById('generalButton').classList.toggle('active',id==='GENERAL');
+  await refreshMessages();
+}
+function startDM(){
+  const id=document.getElementById('recipient').value;
+  if(!id)return;
+  const u=DATA.users.find(x=>x.id===id);
+  const chat='DM_'+[ME.id,id].sort().join('_');
+  openChat(chat,u?u.name:'Личные сообщения');
+}
+async function refreshMessages(){
+  if(!TOKEN||!CURRENT_CHAT)return;
+  try{
+    const list=await call('apiGetMessages',TOKEN,CURRENT_CHAT);
+    const box=document.getElementById('messages');
+    const oldHeight=box.scrollHeight;
+    box.innerHTML=list.map(m=>`<div class="msg ${m.senderId===ME.id?'mine':''}"><small>${esc(m.sender)} · ${esc(new Date(m.date).toLocaleString('ru-RU'))}</small>${esc(m.text)}</div>`).join('')||'<p class="muted">Пока сообщений нет. Начни общение!</p>';
+    if(box.scrollHeight!==oldHeight)box.scrollTop=box.scrollHeight;
+  }catch(e){console.error(e);}
+}
+async function sendMessage(){
+  const input=document.getElementById('messageText');
+  const text=input.value.trim();
+  if(!text)return;
+  const recipient=document.getElementById('recipient').value;
+  try{
+    await call('apiSendMessage',TOKEN,CURRENT_CHAT,text,CURRENT_CHAT==='GENERAL'?'':recipient);
+    input.value='';
+    await refreshMessages();
+  }catch(e){error(e);}
+}
+async function loadAdmin(){
+  try{
+    const users=await call('apiAdminUsers',TOKEN);
+    document.getElementById('userList').innerHTML=users.map(u=>`<div class="item">${esc(u.name)} · ${esc(u.login)} · ${esc(roleName(u.role))} · ${u.active?'Активен':'Заблокирован'} ${u.id!==ME.id?`<button onclick="toggleUser('${esc(u.id)}',${!u.active})">${u.active?'Заблокировать':'Разблокировать'}</button>`:''}</div>`).join('');
+    const dialogs=await call('apiAdminDialogs',TOKEN);
+    document.getElementById('dialogList').innerHTML=dialogs.map(d=>`<div class="item"><b>${esc(d.chatId)}</b><p>${esc(d.last)}</p><button onclick="adminOpenDialog('${esc(d.chatId)}')">Открыть диалог</button></div>`).join('')||'<p class="muted">Личных диалогов пока нет.</p>';
+  }catch(e){error(e);}
+}
+async function adminOpenDialog(id){
+  CURRENT_CHAT=id;CURRENT_TITLE='Просмотр личного диалога';
+  document.getElementById('chatTitle').textContent=CURRENT_TITLE;
+  showTab('chat',document.querySelector('.tabs button'));
+  await refreshMessages();
+}
+async function toggleUser(id,active){
+  try{await call('apiAdminBlockUser',TOKEN,id,active);await loadAdmin();}catch(e){error(e);}
+}
+async function createUser(){
+  try{
+    const r=await call('apiAdminCreateUser',TOKEN,
+      document.getElementById('newLogin').value,
+      document.getElementById('newName').value,
+      document.getElementById('newPassword').value,
+      document.getElementById('newRole').value);
+    alert(r);
+    ['newLogin','newName','newPassword'].forEach(id=>document.getElementById(id).value='');
+    DATA=await call('apiGetData',TOKEN);fillUsers();await loadAdmin();
+  }catch(e){error(e);}
+}
+async function addAnnouncement(){
+  try{
+    await call('apiAdminAddAnnouncement',TOKEN,
+      document.getElementById('announcementTitle').value,
+      document.getElementById('announcementText').value);
+    alert('Объявление опубликовано.');
+    DATA=await call('apiGetData',TOKEN);renderData();
+  }catch(e){error(e);}
+}
+async function addHomework(){
+  try{
+    await call('apiAdminAddHomework',TOKEN,
+      document.getElementById('hwDate').value,
+      document.getElementById('hwSubject').value,
+      document.getElementById('hwTask').value);
+    alert('Задание добавлено.');
+    DATA=await call('apiGetData',TOKEN);renderData();
+  }catch(e){error(e);}
+}
+async function addDuty(){
+  try{
+    const id=document.getElementById('dutyStudent').value;
+    const u=DATA.users.find(x=>x.id===id);
+    await call('apiAdminAddDuty',TOKEN,document.getElementById('dutyDate').value,id,u?u.name:'',document.getElementById('dutyComment').value);
+    alert('Дежурство назначено.');
+    DATA=await call('apiGetData',TOKEN);renderData();
+  }catch(e){error(e);}
+}
+async function addLesson(){
+  try{
+    await call('apiAdminAddLesson',TOKEN,
+      document.getElementById('lessonDay').value,
+      document.getElementById('lessonNumber').value,
+      document.getElementById('lessonSubject').value,
+      document.getElementById('lessonRoom').value);
+    alert('Урок добавлен.');
+    DATA=await call('apiGetData',TOKEN);renderData();
+  }catch(e){error(e);}
+}
+window.addEventListener('load',()=>{
+  const saved=sessionStorage.getItem('classToken');
+  if(saved){TOKEN=saved;startApp();}
 });
-document.getElementById("customerQR").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomerOrder();});
-document.getElementById("productScan").addEventListener("keydown",e=>{if(e.key==="Enter")verifyScannedProduct();});
-document.getElementById("returnBarcode").addEventListener("keydown",e=>{if(e.key==="Enter")returnProduct();});
-
-loadAll();
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEGO COSMO CITY — WAREHOUSE</title>
-<style>
-:root{
- --bg:#10141c;--panel:#1a2230;--panel2:#263246;
- --line:#354258;--text:#f4f6fa;--muted:#a3afbf;
- --yellow:#f3c63c;--green:#35c58b;--red:#ed6262
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 24px;background:#171e29;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:800;letter-spacing:1px}
-.brand span{color:var(--yellow)}
-.sub{font-size:12px;color:var(--muted);margin-top:5px}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-nav{width:225px;flex-shrink:0;background:#141a24;padding:15px 10px;border-right:1px solid var(--line)}
-nav button{width:100%;text-align:left;padding:13px;margin:3px 0;background:none;border:0;border-radius:8px;color:#d1d8e2;cursor:pointer}
-nav button.active,nav button:hover{background:var(--panel2);color:var(--yellow)}
-main{width:100%;max-width:1500px;margin:auto;padding:25px}
-.page{display:none}.page.active{display:block}
-h1{font-size:25px;margin:0 0 8px}
-h3{margin-top:0}
-.desc,.muted{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:20px 0}
-.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:14px}
-.card small{color:var(--muted)}
-.number{font-size:29px;font-weight:800;margin-top:9px}
-input,select{background:#111722;color:white;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;min-width:0}
-input{width:100%}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row input,.row select{flex:1}
-button{cursor:pointer}
-.primary,.secondary,.danger,.success,.warning{padding:12px 15px;border-radius:8px;font-weight:700;border:0}
-.primary{background:var(--yellow);color:#171717}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
-.danger{background:#692f38;color:white}
-.success{background:#176c50;color:white}
-.warning{background:#72551a;color:white}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
-td,th{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}
-.result{background:#111722;border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:14px;min-height:55px}
-.good{color:var(--green)}.bad{color:var(--red)}
-.scaninput{font-size:21px;padding:17px}
-.qr{display:block;width:210px;height:210px;object-fit:contain;background:white;padding:8px;border-radius:8px;margin:12px 0}
-.item{padding:14px 0;border-bottom:1px solid var(--line)}
-.progress{height:7px;background:#303b4c;border-radius:10px;overflow:hidden;margin-top:7px}
-.progress div{height:100%;background:var(--green)}
-.location-card{background:#263246;border:1px solid #43536b;border-radius:9px;padding:13px;margin:10px 0}
-.location-title{color:var(--yellow);font-size:12px;font-weight:bold;letter-spacing:1px}
-.location-address{font-size:19px;font-weight:bold;color:var(--green);margin-top:8px;line-height:1.5}
-.location-missing{color:var(--red)}
-#toast{position:fixed;bottom:20px;right:20px;background:#263246;padding:14px 18px;border-radius:9px;display:none;max-width:90%;z-index:10}
-@media(max-width:720px){
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;padding:7px}
- nav button{width:auto;min-width:max-content;margin:2px}
- main{padding:15px}
- header{padding:15px}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="brand">LEGO COSMO CITY <span>WAREHOUSE</span></div>
- <div class="sub">СИСТЕМА УПРАВЛЕНИЯ СКЛАДОМ</div>
-</header>
-
-<div class="layout">
-<nav>
- <button class="active" data-page="home">⌂ Главная</button>
- <button data-page="catalog">▦ Каталог</button>
- <button data-page="orders">＋ Заказы</button>
- <button data-page="check">▣ Выдача заказов</button>
- <button data-page="returns">↩ Возврат</button>
- <button data-page="locations">▤ Полки склада</button>
- <button data-page="admin">⚙ Администратор</button>
-</nav>
-
-<main>
-
-<section class="page active" id="home">
- <h1>Панель управления</h1>
- <p class="desc">LEGO COSMO CITY — складской центр</p>
- <div class="cards">
-  <div class="card"><small>Товаров</small><div class="number" id="statProducts">—</div></div>
-  <div class="card"><small>Всего единиц</small><div class="number" id="statUnits">—</div></div>
-  <div class="card"><small>Зон</small><div class="number" id="statZones">—</div></div>
-  <div class="card"><small>Полок</small><div class="number" id="statShelves">—</div></div>
- </div>
- <div class="box">
-  <h3>Подключение к базе</h3>
-  <p id="connection" class="muted">Подключение...</p>
-  <button class="primary" onclick="loadAll()">Обновить данные</button>
- </div>
- <div class="box">
-  <h3>Проверка звука</h3>
-  <p class="muted">Непрерывный звонкий сигнал в течение пяти секунд.</p>
-  <button class="warning" onclick="testSound()">▶ Проверить звук</button>
-  <p id="soundStatus" class="muted"></p>
- </div>
-</section>
-
-<section class="page" id="catalog">
- <h1>Каталог LEGO</h1>
- <p class="desc">Поиск по названию и штрихкоду</p>
- <div class="row">
-  <input id="search" placeholder="Поиск товара..." oninput="renderProducts()">
-  <button class="secondary" onclick="loadProducts()">Обновить</button>
- </div>
- <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table>
-   <thead><tr><th>Название</th><th>Штрихкод</th><th>Кол-во</th><th>Место</th></tr></thead>
-   <tbody id="productRows"></tbody>
-  </table>
- </div>
-</section>
-
-<!-- СОЗДАНИЕ ЗАКАЗА СОХРАНЕНО В ПРЕЖНЕМ ВИДЕ -->
-<section class="page" id="orders">
- <h1>Создание заказа</h1>
- <p class="desc">Создай заказ и выдай клиенту QR-код</p>
- <div class="box">
-  <div class="formgrid">
-   <input id="customerName" placeholder="Имя клиента">
-   <select id="customerType">
-    <option>Посетитель</option>
-    <option>Сотрудник</option>
-    <option>Администратор</option>
-   </select>
-  </div>
-  <div class="formgrid">
-   <select id="chooseProduct"></select>
-   <input id="chooseQty" type="number" min="1" value="1">
-   <button class="primary" onclick="addCart()">Добавить</button>
-  </div>
-  <h3>Состав заказа</h3>
-  <div id="cart">Заказ пока пустой</div>
-  <button class="primary" onclick="createOrder()">Создать заказ и QR-код</button>
-  <div class="result" id="createdOrder">Здесь появится QR-код клиента</div>
- </div>
-</section>
-
-<section class="page" id="check">
- <h1>Выдача заказа</h1>
- <p class="desc">Открой заказ по QR-коду, затем собирай товары по указанным адресам</p>
-
- <div class="box">
-  <h3>1. Сканирование QR-кода клиента</h3>
-  <input id="customerQR" class="scaninput" placeholder="Сканируй QR-код заказа" autocomplete="off">
-  <button class="primary" style="margin-top:10px" onclick="loadCustomerOrder()">Открыть заказ</button>
-  <div id="customerOrder" class="result">Ожидание QR-кода клиента</div>
- </div>
-
- <div class="box">
-  <h3>2. Сканирование товара</h3>
-  <input id="productScan" class="scaninput" placeholder="Сканируй штрихкод товара" autocomplete="off">
-  <button class="primary" style="margin-top:10px" onclick="verifyScannedProduct()">Проверить товар</button>
-  <div id="verificationResult" class="result">Сначала открой заказ клиента</div>
-  <button class="danger" style="margin-top:14px" onclick="finishReceiving()">Завершить приёмку</button>
-  <p class="muted">Завершение изменяет статус заказа. Перед нажатием проверь, что все товары обработаны.</p>
- </div>
-</section>
-
-<section class="page" id="returns">
- <h1>Возврат товара</h1>
- <p class="desc">Выбери конкретный товар или просто отсканируй его штрихкод.</p>
- <div class="box">
-  <h3>1. Выбор товара</h3>
-  <select id="returnSelect" onchange="selectReturnProduct()">
-   <option value="">Загрузка каталога...</option>
-  </select>
-  <h3 style="margin-top:20px">2. Сканирование штрихкода</h3>
-  <input id="returnBarcode" class="scaninput" placeholder="Отсканируй штрихкод товара" autocomplete="off">
-  <button class="success" style="margin-top:10px" onclick="returnProduct()">Вернуть товар на полку</button>
-  <div id="returnResult" class="result">Ожидание возврата</div>
- </div>
-</section>
-
-<section class="page" id="locations">
- <h1>Полки склада</h1>
- <p class="desc">Зоны, стеллажи и полки. Максимум 10 разных товаров на полке.</p>
- <div class="row">
-  <input id="shelfSearch" placeholder="Поиск зоны или полки..." oninput="renderLocations()">
-  <button class="secondary" onclick="loadLocations()">Обновить</button>
- </div>
- <div class="box" style="overflow-x:auto;margin-top:14px">
-  <table>
-   <thead><tr><th>Зона</th><th>Стеллаж</th><th>Полка</th><th>Занято</th><th>Свободно</th><th>QR</th></tr></thead>
-   <tbody id="locationRows"></tbody>
-  </table>
- </div>
- <div id="shelfQRResult" class="result">Нажми QR у нужной полки, чтобы создать код</div>
-</section>
-
-<section class="page" id="admin">
- <h1>Администратор</h1>
- <p class="desc">Управление товарами и размещением</p>
- <div class="box" id="loginBox">
-  <h3>Вход</h3>
-  <div class="row">
-   <input id="pin" type="password" placeholder="PIN-код">
-   <button class="primary" onclick="login()">Войти</button>
-  </div>
-  <p class="muted">Демонстрационный PIN: 2468. Это не защищённая авторизация.</p>
- </div>
-
- <div id="adminPanel" style="display:none">
-  <div class="box">
-   <h3>Распределение товаров по полкам</h3>
-   <p class="muted">Текущие адреса товаров будут заменены. Максимум 10 разных товаров на одной полке.</p>
-   <button class="primary" onclick="allocateProducts()">РАСПРЕДЕЛИТЬ ТОВАРЫ ПО МЕСТАМ</button>
-   <div id="allocationResult" class="result">Ожидание команды</div>
-  </div>
-  <div class="box">
-   <h3>Добавить товар</h3>
-   <div class="formgrid">
-    <input id="newName" placeholder="Название">
-    <input id="newBarcode" placeholder="Штрихкод">
-    <input id="newCategory" placeholder="Категория">
-    <input id="newQuantity" type="number" min="1" value="1">
-   </div>
-   <button class="primary" onclick="addProduct()">Добавить товар</button>
-  </div>
-  <div class="box">
-   <h3>Добавить полку</h3>
-   <div class="formgrid">
-    <input id="newZone" placeholder="Зона, например LEGO-16">
-    <input id="newRack" placeholder="Стеллаж, например 01">
-    <input id="newShelf" placeholder="Полка, например 15">
-   </div>
-   <button class="primary" onclick="addLocation()">Добавить полку</button>
-  </div>
-  <button class="secondary" onclick="loadAll()">Обновить данные</button>
-  <button class="danger" onclick="logout()">Выйти</button>
- </div>
-</section>
-
-</main>
-</div>
-<div id="toast"></div>
-
-<script>
-const API="https://script.google.com/macros/s/AKfycbxh5yWTuBSlqOlbGe1ZG45dxYfwyWY33X6jBdFSnZMfwNxoIVfMO0uN-Lob-m7Y6bsK1A/exec";
-
-let products=[];
-let locations=[];
-let cart=[];
-let currentOrder=null;
-let adminMode=false;
-
-function api(action,params={}){
- return new Promise((resolve,reject)=>{
-  const cb="wh_"+Date.now()+"_"+Math.floor(Math.random()*99999);
-  const script=document.createElement("script");
-  const query=new URLSearchParams({action,...params,callback:cb});
-  const timer=setTimeout(()=>{
-   clean();
-   reject(new Error("Сервер не ответил. Проверь публикацию Apps Script."));
-  },20000);
-  function clean(){
-   clearTimeout(timer);
-   delete window[cb];
-   script.remove();
-  }
-  window[cb]=data=>{
-   clean();
-   resolve(data);
-  };
-  script.onerror=()=>{
-   clean();
-   reject(new Error("Ошибка соединения с сервером"));
-  };
-  script.src=API+"?"+query.toString();
-  document.body.appendChild(script);
- });
-}
-
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function notify(t){
- const x=document.getElementById("toast");
- x.textContent=t;
- x.style.display="block";
- setTimeout(()=>x.style.display="none",3500);
-}
-
-/* ЗВУКИ */
-let audioContext=null;
-function getAudio(){
- audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
- if(audioContext.state==="suspended")audioContext.resume();
- return audioContext;
-}
-function sound(freq,duration,volume=.75){
- try{
-  const c=getAudio();
-  const o=c.createOscillator();
-  const g=c.createGain();
-  o.type="sine";
-  o.frequency.value=freq;
-  g.gain.setValueAtTime(.0001,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(volume,c.currentTime+.012);
-  g.gain.setValueAtTime(volume,c.currentTime+duration/1000-.025);
-  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration/1000);
-  o.connect(g);g.connect(c.destination);
-  o.start();o.stop(c.currentTime+duration/1000);
- }catch(e){notify("Не удалось включить звук");}
-}
-function goodSound(){
- sound(1350,190,.65);
-}
-function badSound(){
- // Звонкий двойной сигнал вместо глухого низкого звука.
- sound(1450,220,.85);
- setTimeout(()=>sound(1850,220,.85),300);
-}
-function testSound(){
- try{
-  const c=getAudio();
-  const o=c.createOscillator();
-  const g=c.createGain();
-  o.type="sine";
-  o.frequency.value=1550;
-  g.gain.setValueAtTime(.0001,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(.7,c.currentTime+.04);
-  g.gain.setValueAtTime(.7,c.currentTime+4.9);
-  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+5);
-  o.connect(g);g.connect(c.destination);
-  o.start();o.stop(c.currentTime+5);
-  document.getElementById("soundStatus").textContent="Звуковой сигнал включён на 5 секунд.";
- }catch(e){notify("Разреши воспроизведение звука и попробуй ещё раз");}
-}
-
-function nameOf(p){return p.name||p["Название"]||""}
-function barcodeOf(p){return String(p.barcode||p["Штрихкод"]||"")}
-function qtyOf(p){return Number(p.quantity??p["Количество"]??0)}
-function placeOf(p){
- const parts=[p.zone||p["Зона"],p.rack||p["Стеллаж"],p.shelf||p["Полка"],p.cell||p["Ячейка"]].filter(Boolean);
- return parts.length?parts.join(" / "):"Место не назначено";
-}
-
-async function loadAll(){
- try{
-  await Promise.all([loadProducts(),loadLocations()]);
-  document.getElementById("connection").innerHTML='<span class="good">● Подключено</span>';
- }catch(e){
-  document.getElementById("connection").innerHTML='<span class="bad">● '+esc(e.message)+'</span>';
- }
-}
-async function loadProducts(){
- const r=await api("products");
- if(!r.success)throw Error(r.error||r.message||"Не удалось загрузить товары");
- products=r.products||[];
- renderProducts();fillProductSelect();fillReturnSelect();stats();
-}
-async function loadLocations(){
- const r=await api("locations");
- if(!r.success)throw Error(r.error||r.message||"Не удалось загрузить полки");
- locations=r.locations||[];
- renderLocations();stats();
-}
-function stats(){
- document.getElementById("statProducts").textContent=products.length;
- document.getElementById("statUnits").textContent=products.reduce((s,p)=>s+qtyOf(p),0);
- document.getElementById("statZones").textContent=new Set(locations.map(x=>x.zone)).size;
- document.getElementById("statShelves").textContent=locations.length;
-}
-function renderProducts(){
- const q=(document.getElementById("search")?.value||"").toLowerCase();
- const list=products.filter(p=>(nameOf(p)+" "+barcodeOf(p)).toLowerCase().includes(q));
- document.getElementById("productRows").innerHTML=list.map(p=>`
- <tr><td>${esc(nameOf(p))}</td><td>${esc(barcodeOf(p))}</td>
- <td>${qtyOf(p)}</td><td>${esc(placeOf(p))}</td></tr>
- `).join("")||'<tr><td colspan="4">Ничего не найдено</td></tr>';
-}
-function fillProductSelect(){
- document.getElementById("chooseProduct").innerHTML=products.map((p,i)=>
- `<option value="${i}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`).join("");
-}
-function fillReturnSelect(){
- const s=document.getElementById("returnSelect");
- s.innerHTML='<option value="">Выбери товар из каталога</option>'+
- products.map(p=>`<option value="${esc(barcodeOf(p))}">${esc(nameOf(p))} — ${esc(barcodeOf(p))}</option>`).join("");
-}
-function addCart(){
- const p=products[Number(document.getElementById("chooseProduct").value)];
- const quantity=Math.floor(Number(document.getElementById("chooseQty").value));
- if(!p||quantity<1)return notify("Выбери товар и количество");
- const existing=cart.find(x=>barcodeOf(x.product)===barcodeOf(p));
- if(existing)existing.quantity+=quantity;
- else cart.push({product:p,quantity});
- renderCart();
-}
-function renderCart(){
- document.getElementById("cart").innerHTML=cart.length?
- cart.map((x,i)=>`<div class="item">${esc(nameOf(x.product))} — ${x.quantity}
- <button class="secondary" onclick="removeCart(${i})">Убрать</button></div>`).join(""):"Заказ пока пустой";
-}
-function removeCart(i){cart.splice(i,1);renderCart();}
-
-/* СОЗДАНИЕ ЗАКАЗА — СТАРЫЙ ФОРМАТ */
-async function createOrder(){
- if(!cart.length)return notify("Добавь товары в заказ");
- const name=document.getElementById("customerName").value.trim();
- if(!name)return notify("Укажи имя клиента");
- const items=cart.map(x=>({barcode:barcodeOf(x.product),quantity:x.quantity}));
- try{
-  const r=await api("createOrder",{
-   name,
-   type:document.getElementById("customerType").value,
-   items:JSON.stringify(items)
-  });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось создать заказ");
-  const id=r.orderId||r.id;
-  if(!id)throw Error("Сервер не вернул номер заказа");
-  const qr="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(id);
-  document.getElementById("createdOrder").innerHTML=`
-   <h3 class="good">Заказ создан!</h3>
-   <p>Номер заказа: <b>${esc(id)}</b></p>
-   <img class="qr" src="${qr}" alt="QR заказа">
-   <p class="muted">Покажи этот QR-код при проверке заказа.</p>
-   <button class="secondary" onclick="window.open('${qr}','_blank')">Открыть QR-код</button>`;
-  cart=[];renderCart();notify("Заказ создан");
- }catch(e){notify(e.message);}
-}
-
-function renderOrder(r){
- const order=r.order||{};
- const items=r.items||order.items||[];
- document.getElementById("customerOrder").innerHTML=`
-  <h3 class="good">Заказ найден</h3>
-  <p>Номер: <b>${esc(order.id||order.orderId||"")}</b></p>
-  <p>Клиент: <b>${esc(order.name||"")}</b></p>
-  <p>Статус: <b>${esc(order.status||"")}</b></p>
-  <h3>Товары заказа</h3>
-  ${items.map(x=>{
-   const place=placeOf(x),assigned=place!=="Место не назначено";
-   const percent=x.quantity>0?Math.min(100,(x.scanned||0)/x.quantity*100):0;
-   return `<div class="item">
-    <h3>${esc(x.name)}</h3>
-    <p>Штрихкод: <b>${esc(x.barcode)}</b></p>
-    <div class="location-card">
-     <div class="location-title">МЕСТО ХРАНЕНИЯ</div>
-     <div class="location-address ${assigned?"":"location-missing"}">${esc(place)}</div>
-     ${assigned?"":'<small class="bad">Товару не назначено место.</small>'}
-    </div>
-    <p>Нужно: <b>${x.quantity}</b> · Проверено: <b>${x.scanned||0}</b></p>
-    <div class="progress"><div style="width:${percent}%"></div></div>
-   </div>`;
-  }).join("")}`;
- document.getElementById("verificationResult").textContent="Заказ открыт. Сканируй штрихкод товара.";
-}
-async function loadCustomerOrder(){
- const scanned=document.getElementById("customerQR").value.trim();
- if(!scanned)return notify("Сначала сканируй QR-код клиента");
- const match=scanned.match(/ORD-[A-Z0-9]+/i);
- const orderId=match?match[0].toUpperCase():scanned;
- try{
-  const r=await api("getOrder",{orderId});
-  if(!r.success)throw Error(r.error||r.message||"Заказ не найден");
-  currentOrder=r;renderOrder(r);notify("Заказ загружен");
-  document.getElementById("productScan").focus();
- }catch(e){
-  currentOrder=null;
-  document.getElementById("customerOrder").textContent=e.message;
-  badSound();
- }
-}
-async function verifyScannedProduct(){
- if(!currentOrder)return notify("Сначала отсканируй QR-код клиента");
- const barcode=document.getElementById("productScan").value.trim();
- if(!barcode)return notify("Сначала сканируй штрихкод товара");
- try{
-  const r=await api("verifyProduct",{orderId:currentOrder.order.id||currentOrder.order.orderId,barcode});
-  if(!r.success)throw Error(r.error||r.message||"Ошибка проверки");
-  if(r.correct){
-   goodSound();
-   document.getElementById("verificationResult").innerHTML=
-   `<h3 class="good">✓ ПРАВИЛЬНЫЙ ТОВАР</h3><b>${esc(r.product||"")}</b><p>${esc(r.message||"")}</p>
-   ${r.complete?'<h3 class="good">ЗАКАЗ ПОЛНОСТЬЮ СОБРАН!</h3>':""}`;
-  }else{
-   badSound();
-   document.getElementById("verificationResult").innerHTML=
-   `<h3 class="bad">✕ НЕ ТОТ ТОВАР</h3><p>${esc(r.message||"")}</p>`;
-  }
-  document.getElementById("productScan").value="";
-  const refreshed=await api("getOrder",{orderId:currentOrder.order.id||currentOrder.order.orderId});
-  if(refreshed.success){currentOrder=refreshed;renderOrder(refreshed);}
-  document.getElementById("productScan").focus();
- }catch(e){badSound();notify(e.message);}
-}
-
-/* ЗАВЕРШЕНИЕ ПРИЁМКИ */
-async function finishReceiving(){
- if(!currentOrder)return notify("Сначала открой заказ");
- const orderId=currentOrder.order.id||currentOrder.order.orderId;
- if(!confirm("Завершить приёмку заказа "+orderId+"?"))return;
- try{
-  const r=await api("finishOrder",{orderId});
-  if(!r.success)throw Error(r.error||r.message||"Не удалось завершить приёмку");
-  goodSound();
-  notify(r.message||"Приёмка завершена");
-  await loadCustomerOrder();
- }catch(e){badSound();notify(e.message);}
-}
-
-/* ВОЗВРАТ ТОВАРА */
-function selectReturnProduct(){
- document.getElementById("returnBarcode").value=document.getElementById("returnSelect").value;
- document.getElementById("returnBarcode").focus();
-}
-async function returnProduct(){
- const barcode=document.getElementById("returnBarcode").value.trim();
- if(!barcode)return notify("Выбери товар или отсканируй штрихкод");
- if(!confirm("Подтвердить возврат одной единицы этого товара на склад?"))return;
- try{
-  const r=await api("returnProduct",{barcode});
-  if(!r.success)throw Error(r.error||r.message||"Не удалось выполнить возврат");
-  goodSound();
-  document.getElementById("returnResult").innerHTML=`
-   <h3 class="good">✓ ТОВАР ВОЗВРАЩЁН</h3>
-   <p><b>${esc(r.name||"Товар")}</b></p>
-   <p>Штрихкод: ${esc(barcode)}</p>
-   <div class="location-card">
-    <div class="location-title">СКЛАДСКОЕ МЕСТО</div>
-    <div class="location-address">${esc([r.zone,r.rack,r.shelf,r.cell].filter(Boolean).join(" / ")||"Место не назначено")}</div>
-   </div>`;
-  document.getElementById("returnBarcode").value="";
-  document.getElementById("returnSelect").value="";
-  await loadProducts();
- }catch(e){
-  badSound();
-  document.getElementById("returnResult").innerHTML='<span class="bad">'+esc(e.message)+'</span>';
- }
-}
-
-function renderLocations(){
- const q=(document.getElementById("shelfSearch")?.value||"").toLowerCase();
- const list=locations.filter(x=>(x.zone+" "+x.rack+" "+x.shelf).toLowerCase().includes(q));
- document.getElementById("locationRows").innerHTML=list.map(x=>`
- <tr><td>${esc(x.zone)}</td><td>${esc(x.rack)}</td><td>${esc(x.shelf)}</td>
- <td>${x.used}/${x.capacity}</td><td>${x.free}</td>
- <td><button class="secondary" onclick="makeShelfQR('${esc(x.zone)}','${esc(x.rack)}','${esc(x.shelf)}')">QR</button></td></tr>
- `).join("")||'<tr><td colspan="6">Полки не найдены</td></tr>';
-}
-function makeShelfQR(zone,rack,shelf){
- const value="LEGO-SHELF|"+zone+"|"+rack+"|"+shelf;
- const url="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data="+encodeURIComponent(value);
- document.getElementById("shelfQRResult").innerHTML=`
- <h3>QR-код полки</h3><p>${esc(zone)} / ${esc(rack)} / ${esc(shelf)}</p>
- <img class="qr" src="${url}" alt="QR полки">
- <button class="secondary" onclick="window.open('${url}','_blank')">Открыть QR-код</button>`;
-}
-
-function login(){
- if(document.getElementById("pin").value==="2468"){
-  adminMode=true;
-  document.getElementById("loginBox").style.display="none";
-  document.getElementById("adminPanel").style.display="block";
-  notify("Вход выполнен");
- }else notify("Неверный PIN");
-}
-function logout(){
- adminMode=false;
- document.getElementById("loginBox").style.display="block";
- document.getElementById("adminPanel").style.display="none";
- document.getElementById("pin").value="";
-}
-async function allocateProducts(){
- if(!adminMode)return;
- if(!confirm("Все текущие адреса товаров будут заменены. Продолжить?"))return;
- const out=document.getElementById("allocationResult");
- out.textContent="Распределяем товары...";
- try{
-  const r=await api("allocateAll");
-  if(!r.success)throw Error(r.error||r.message||"Ошибка распределения");
-  out.innerHTML='<span class="good">'+esc(r.message||"Распределение завершено")+'</span>';
-  await loadAll();notify("Распределение завершено");
- }catch(e){out.innerHTML='<span class="bad">'+esc(e.message)+'</span>';}
-}
-async function addProduct(){
- if(!adminMode)return;
- const name=document.getElementById("newName").value.trim();
- const barcode=document.getElementById("newBarcode").value.trim();
- if(!name||!barcode)return notify("Нужны название и штрихкод");
- try{
-  const r=await api("addProduct",{
-   name,barcode,
-   category:document.getElementById("newCategory").value,
-   quantity:document.getElementById("newQuantity").value
-  });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось добавить товар");
-  notify("Товар добавлен");await loadProducts();
-  document.getElementById("newName").value="";
-  document.getElementById("newBarcode").value="";
-  document.getElementById("newCategory").value="";
-  document.getElementById("newQuantity").value="1";
- }catch(e){notify(e.message);}
-}
-async function addLocation(){
- if(!adminMode)return;
- try{
-  const r=await api("addLocation",{
-   zone:document.getElementById("newZone").value,
-   rack:document.getElementById("newRack").value,
-   shelf:document.getElementById("newShelf").value
-  });
-  if(!r.success)throw Error(r.error||r.message||"Не удалось добавить полку");
-  notify("Полка добавлена");await loadLocations();
-  document.getElementById("newZone").value="";
-  document.getElementById("newRack").value="";
-  document.getElementById("newShelf").value="";
- }catch(e){notify(e.message);}
-}
-
-document.querySelectorAll("nav button").forEach(b=>{
- b.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  document.getElementById(b.dataset.page).classList.add("active");
-  if(b.dataset.page==="check")document.getElementById("customerQR").focus();
-  if(b.dataset.page==="returns")loadProducts().catch(e=>notify(e.message));
- });
-});
-document.getElementById("customerQR").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomerOrder();});
-document.getElementById("productScan").addEventListener("keydown",e=>{if(e.key==="Enter")verifyScannedProduct();});
-document.getElementById("returnBarcode").addEventListener("keydown",e=>{if(e.key==="Enter")returnProduct();});
-
-loadAll();
 </script>
 </body>
 </html>
